@@ -102,7 +102,7 @@ Cenário 3 - Criar e cancelar carrinho
 
 Separação de testes de API em sua própria pasta (/api)
 
-Isolamento de credenciais e dados sensíveis em cypress.env.json
+Fluxo de carrinho cria o próprio administrador, sem credencial fixa
 
 Validações assertivas de status HTTP, mensagens e resposta
 
