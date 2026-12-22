@@ -10,8 +10,13 @@ describe('API - Cenário 3: Criar e cancelar carrinho', () => {
     administrador: 'false'
   };
 
-  const adminEmail = Cypress.env('admin_email');
-  const adminPassword = Cypress.env('admin_password');
+  // O administrador é criado pelo próprio teste, sem depender de cypress.env.json
+  const admin = {
+    nome: faker.person.fullName(),
+    email: faker.internet.email(),
+    password: faker.internet.password(),
+    administrador: 'true'
+  };
 
   before(() => {
     // Criar usuário comum
@@ -28,10 +33,15 @@ describe('API - Cenário 3: Criar e cancelar carrinho', () => {
       token = res.body.authorization;
     });
 
+    // Criar conta admin
+    cy.request('POST', 'https://serverest.dev/usuarios', admin).then((res) => {
+      expect(res.status).to.eq(201);
+    });
+
     // Criar produto com conta admin
     cy.request('POST', 'https://serverest.dev/login', {
-      email: adminEmail,
-      password: adminPassword
+      email: admin.email,
+      password: admin.password
     }).then((res) => {
       const adminToken = res.body.authorization;
 
