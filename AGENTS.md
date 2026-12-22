@@ -11,11 +11,7 @@ npm run open                                                  # interface do Cyp
 npx cypress run --spec cypress/e2e/api/user_auth.cy.js        # um arquivo
 ```
 
-`cart_flow.cy.js` precisa de um administrador em `cypress.env.json`, que não é versionado. Sem ele, o teste falha no login:
-
-```json
-{ "admin_email": "<email>", "admin_password": "<senha>" }
-```
+O CI (`.github/workflows/cypress.yml`) roda a suíte em cada PR e em push na `main`.
 
 ## Regras
 
